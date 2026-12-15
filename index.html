@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10111a" />
+  <title>FaceSwap Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FaceSwap Studio home">
+        <span class="brand-mark">F</span>
+        <span>FaceSwap <b>Studio</b></span>
+      </a>
+      <span class="local-badge"><i></i> Local workspace</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">CREATIVE VIDEO WORKSPACE</p>
+      <h1>Make the swap.<br /><span>Keep the moment.</span></h1>
+      <p class="hero-copy">Add a source video, choose a face image, and connect a supported API when you're ready.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel upload-panel">
+        <div class="section-heading">
+          <div><span class="step-number">01</span><h2>Your media</h2></div>
+          <span class="muted">Files stay in this browser for now</span>
+        </div>
+
+        <div class="upload-grid">
+          <label class="dropzone" for="videoInput" id="videoDrop">
+            <input id="videoInput" type="file" accept="video/*" />
+            <span class="upload-icon">▶</span>
+            <strong>Source video</strong>
+            <span class="drop-hint">Choose an MP4 or other video</span>
+            <span class="file-name" id="videoName">No video selected</span>
+          </label>
+          <label class="dropzone" for="faceInput" id="faceDrop">
+            <input id="faceInput" type="file" accept="image/*" />
+            <span class="upload-icon face-icon">＋</span>
+            <strong>Face image</strong>
+            <span class="drop-hint">Choose a clear face photo</span>
+            <span class="file-name" id="faceName">No image selected</span>
+          </label>
+        </div>
+
+        <div class="preview-grid">
+          <div class="preview-card">
+            <div class="preview-label">VIDEO PREVIEW</div>
+            <video id="videoPreview" controls playsinline hidden></video>
+            <div class="empty-preview" id="videoEmpty">Your video preview will appear here</div>
+          </div>
+          <div class="preview-card face-preview-card">
+            <div class="preview-label">FACE PREVIEW</div>
+            <img id="facePreview" alt="Selected face preview" hidden />
+            <div class="empty-preview" id="faceEmpty">Your face image will appear here</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel settings-panel">
+        <div class="section-heading">
+          <div><span class="step-number">02</span><h2>API connection</h2></div>
+          <span class="muted">Provider settings</span>
+        </div>
+
+        <label class="field-label" for="providerSelect">Choose API provider</label>
+        <select id="providerSelect">
+          <option value="faceswapco">Face-Swap.co</option>
+          <option value="custom">Custom API (configure later)</option>
+        </select>
+
+        <label class="field-label" for="apiKey">API key</label>
+        <div class="key-wrap">
+          <input id="apiKey" type="password" placeholder="Paste your API key" autocomplete="off" />
+          <button class="show-key" id="toggleKey" type="button">Show</button>
+        </div>
+        <p class="field-note">For safety, this demo does not send or save your key. A secure backend will be added before connecting real providers.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="duration">Processing duration</label>
+            <select id="duration">
+              <option value="4">4 seconds</option>
+              <option value="60">Up to 60 seconds</option>
+              <option value="120">Up to 120 seconds</option>
+              <option value="180">Up to 180 seconds</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="gender">Face matching</label>
+            <select id="gender">
+              <option value="all">All</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="consent-check">
+          <input type="checkbox" id="consent" />
+          <span>I have permission to use the face image and the source video.</span>
+        </label>
+
+        <button class="generate-btn" id="generateBtn" type="button">
+          <span>Generate face swap</span><b>→</b>
+        </button>
+        <p class="demo-note" id="formMessage" role="status">Frontend preview only — API processing is not connected yet.</p>
+      </div>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="section-heading">
+        <div><span class="step-number">03</span><h2>Your result</h2></div>
+        <span class="status-pill" id="statusPill">Waiting</span>
+      </div>
+      <div class="result-content">
+        <div class="result-placeholder" id="resultPlaceholder">
+          <span class="result-icon">✦</span>
+          <strong>Your finished video will appear here</strong>
+          <span>Once a provider is connected, you’ll be able to preview and download the MP4.</span>
+        </div>
+        <video id="resultVideo" controls playsinline hidden></video>
+      </div>
+      <a class="download-btn disabled" id="downloadBtn" href="#" download="face-swap-result.mp4" aria-disabled="true">Download MP4 ↓</a>
+    </section>
+
+    <footer>FaceSwap Studio <span>•</span> Private local interface prototype</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
